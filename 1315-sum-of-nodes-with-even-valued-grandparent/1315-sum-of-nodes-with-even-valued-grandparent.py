@@ -6,23 +6,9 @@
 #         self.right = right
 class Solution:
     def sumEvenGrandparent(self, root: TreeNode | None) -> int:
-        sum = 0
-        def dfs(node):
-            nonlocal sum
+        def dfs(node, parent_val, grand_val):
             if node is None:
                 return 0
-            if node.val % 2 == 0:
-                if node.left:
-                    if node.left.left:
-                        sum += node.left.left.val
-                    if node.left.right:
-                        sum += node.left.right.val
-                if node.right:
-                    if node.right.right:
-                        sum += node.right.right.val
-                    if node.right.left:
-                        sum += node.right.left.val
-            dfs(node.right)
-            dfs(node.left)
-        dfs(root)
-        return sum
+            mine = node.val if grand_val % 2 == 0 else 0
+            return mine + dfs(node.left, node.val, parent_val) + dfs(node.right, node.val, parent_val)
+        return dfs(root, 1, 1)
